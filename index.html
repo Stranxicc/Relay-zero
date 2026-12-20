@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay Zero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <h1>Relay Zero</h1>
+    <div class="meta">
+      <span>Best <b id="bestTop">0</b></span>
+      <button class="btn ghost" id="muteBtn" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Game arena">
+    <canvas id="c" width="960" height="600"></canvas>
+
+    <div class="hud" id="hud" hidden>
+      <div class="hp"><span class="lbl">Hull</span><div class="bar" id="hpbar"><i id="hpfill"></i></div><b id="hpnum">100</b></div>
+      <div class="stat"><span class="lbl">Score</span><b id="score">0</b></div>
+      <div class="stat"><span class="lbl">Streak</span><b id="combo">0 · x1</b></div>
+      <div class="stat"><span class="lbl">Accuracy</span><b id="acc">100%</b></div>
+      <div class="stat"><span class="lbl">Time</span><b id="time">0:00</b></div>
+    </div>
+
+    <div class="overlay" id="titleOv">
+      <div class="card">
+        <p class="eyebrow">Relay pad, night shift</p>
+        <h2>Relay Zero</h2>
+        <p>Gates open around the pad and drones crawl toward the relay at the center. Every drone carries a letter. Press that key and the relay fires at it. Let one reach the relay and the hull takes the hit.</p>
+        <ul class="legend">
+          <li><svg viewBox="0 0 28 26" aria-hidden="true"><polygon points="26,13 20,22 8,22 2,13 8,4 20,4" fill="rgba(255,122,61,0.25)" stroke="#ff7a3d" stroke-width="2"/></svg><span><strong>Crawler</strong> walks in at a steady pace. One letter.</span></li>
+          <li><svg viewBox="0 0 28 26" aria-hidden="true"><circle cx="14" cy="13" r="10" fill="rgba(255,79,109,0.25)" stroke="#ff4f6d" stroke-width="2"/><path d="M14 3v20M4 13h20" stroke="#ff4f6d" stroke-width="2"/></svg><span><strong>Brute</strong> is slow and hits hard. It takes two hits, and its letter changes after the first.</span></li>
+          <li><svg viewBox="0 0 28 26" aria-hidden="true"><polygon points="27,13 3,3 8,13 3,23" fill="rgba(183,148,255,0.25)" stroke="#b794ff" stroke-width="2" stroke-linejoin="round"/></svg><span><strong>Runner</strong> is small and fast, and weaves as it comes.</span></li>
+        </ul>
+        <div class="row"><button class="btn" id="startBtn" type="button">Start run</button><span class="hint">or press Enter</span></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="pauseOv" hidden>
+      <div class="card">
+        <p class="eyebrow">Paused</p>
+        <h2>Holding</h2>
+        <div class="row"><button class="btn" id="resumeBtn" type="button">Resume</button><span class="hint">or press Esc</span></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overOv" hidden>
+      <div class="card">
+        <p class="eyebrow">Run over</p>
+        <h2>Relay overrun</h2>
+        <div class="results">
+          <div><span class="lbl">Score</span><b id="oScore">0</b></div>
+          <div><span class="lbl">Best</span><b id="oBest">0</b></div>
+          <div><span class="lbl">Survived</span><b id="oTime">0:00</b></div>
+          <div><span class="lbl">Drones down</span><b id="oKills">0</b></div>
+          <div><span class="lbl">Accuracy</span><b id="oAcc">0%</b></div>
+          <div><span class="lbl">Best streak</span><b id="oStreak">0</b></div>
+        </div>
+        <p class="note" id="oNote" hidden>New best score.</p>
+        <div class="row"><button class="btn" id="againBtn" type="button">Run again</button><span class="hint">or press Enter</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="keypad" id="keypad" aria-label="On-screen keys" hidden></div>
+
+  <p class="keys">
+    <span>Type the <kbd>letter</kbd> on a drone to fire at it</span>
+    <span>A wrong key breaks your streak, and so does a drone that gets through</span>
+    <span>Every 8 hits in a row repairs 5 hull</span>
+    <span>Longer streaks multiply your score, up to x5</span>
+    <span>Touch: use the on-screen keys</span>
+    <span><kbd>Esc</kbd> pause</span>
+  </p>
+</main>
+
+  <script src="game.js"></script>
+</body>
+</html>
